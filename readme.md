@@ -14,6 +14,18 @@ The main steps involved in our method to map a source shape to a target shape is
 </p>
 
 
+Python demo
+-----------
+
+The Python entry point follows the settings in `shape_matching.m` for circular landmark refinement, normal-derivative initialization and Dirichlet–Steklov ZoomOut. It computes the Steklov spectrum after eliminating the harmonic interior and uses exact Euclidean nearest-neighbor queries. It requires Python 3.9 or later.
+
+```bash
+python -m pip install numpy scipy
+python python/landmark_fmaps.py input.mat boundary.mat
+```
+
+The input file contains `src_v` and `tgt_v` vertex coordinates, `src_t` and `tgt_t` tetrahedra, and paired `land_src` and `land_tgt` boundary vertex indices. Connectivity and landmarks use one-based indices in the file. The output includes `source_boundary`, `target_vertex_ids`, `boundary_v`, and `surface_seconds`. For closed, oriented triangle meshes, `match_surfaces` takes vertex, face, and landmark arrays directly and returns both directions of the vertex map using zero-based indices.
+
 Main Functions
 --------------
 ```matlab
